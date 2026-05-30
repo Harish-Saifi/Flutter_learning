@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:to_do_app/cubit/to_do_cubit.dart';
+import 'package:to_do_app/bloc/todo_bloc.dart';
 
 class AddTask1 extends StatelessWidget {
    AddTask1({super.key});
@@ -39,7 +39,7 @@ class AddTask1 extends StatelessWidget {
                   )
                 ),
                 onPressed: (){
-                context.read<ToDoCubit>().addTask(titleController.text.trim(),descpController.text.trim());
+                context.read<TodoBloc>().add(AddTaskEvent(titleController.text.trim(), descpController.text.trim()));
                 Navigator.pop(context);
             }, child: Text("Submit")),
           ],

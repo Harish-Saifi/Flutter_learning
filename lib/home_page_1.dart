@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:to_do_app/add_task_1.dart';
-import 'package:to_do_app/cubit/to_do_cubit.dart';
+import 'package:to_do_app/bloc/todo_bloc.dart';
 import 'package:to_do_app/models/to_do_model.dart';
 
 class HomePage1 extends StatelessWidget {
@@ -14,7 +14,7 @@ class HomePage1 extends StatelessWidget {
         title: Text("My Tasks"),
         backgroundColor: Colors.pink[50],
       ),
-      body: BlocBuilder<ToDoCubit,List<ToDoModel>>(builder: (context,state) => ListView.builder(
+      body: BlocBuilder<TodoBloc,List<ToDoModel>>(builder: (context,state) => ListView.builder(
           itemCount: state.length,
           itemBuilder: (context,index)=> Column(
             children: [
@@ -33,7 +33,7 @@ class HomePage1 extends StatelessWidget {
                   Spacer(),
                   GestureDetector(
                       onTap: (){
-                         context.read<ToDoCubit>().deleteTask(index);
+                        context.read<TodoBloc>().add(DeleteTaskEvent(index));
                       },
                       child: Icon(Icons.delete_forever,color: Colors.grey,size: 25,))
                 ],

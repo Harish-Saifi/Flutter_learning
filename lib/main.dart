@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:to_do_app/cubit/to_do_cubit.dart';
+import 'package:to_do_app/bloc/todo_bloc.dart';
 import 'package:to_do_app/home_page_1.dart';
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => ToDoCubit()),
+       BlocProvider(create: (_) => TodoBloc()),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
